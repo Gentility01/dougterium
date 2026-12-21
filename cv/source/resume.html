@@ -127,12 +127,13 @@
         <div><span class="role">Contract Backend Engineer</span> · <span class="org">Solnx</span></div>
         <div class="dates">2025 – Present</div>
       </div>
-      <p class="context">Construction project management platform, real estate marketplace and OnSite workforce management app</p>
+      <p class="context">Construction project management platform, real estate marketplace and Onsite workforce management app</p>
       <ul>
+        <li>Built the backend for Onsite's AI features: automatic daily-log summaries and AI-driven log automation.</li>
         <li>Built an audit-trail and report-snapshotting system that freezes log data at publish time while drafts remain live, eliminating drift between draft and published reports.</li>
         <li>Designed shared-report visibility with status branching (private, shared draft, shared published) and automatic reverts when access is removed, eliminating manual cleanup.</li>
         <li>Centralised permission resolution across multiple viewsets into a single <i>ProjectMembershipService</i>, replacing duplicated per-view logic and reducing permission-related bugs.</li>
-        <li>Migrated image uploads from base64 to multipart with Cloudinary and removed N+1 queries using <i>select_related</i> / <i>only()</i>, cutting redundant database calls on gallery-heavy endpoints.</li>
+        <li>Migrated image uploads from base64 to multipart with Cloudinary and removed N+1 queries with <i>select_related</i> / <i>only()</i>, so query count on gallery endpoints stays flat as projects add photos.</li>
         <li>Designed subscription and featured-listing systems with a plan-based feature-limit registry and Celery Beat jobs for automatic listing expiry.</li>
         <li>Implemented a secure, stateless agent-onboarding flow using Django's signing framework, and built dashboard APIs tuned for high-read managerial views.</li>
       </ul>
@@ -147,7 +148,7 @@
       <ul>
         <li>Designed the backend architecture for structured contribution cycles, member management and guaranteed payouts.</li>
         <li>Built wallet-style ledger tracking for deposits, withdrawals and member allocations using transaction-safe database operations.</li>
-        <li>Enforced concurrency control to prevent double-spending and race conditions, with role-based permissions separating administrators from members.</li>
+        <li>Made every balance change atomic and concurrency-safe to prevent double-spending and race conditions, with role-based permissions separating administrators from members.</li>
       </ul>
     </div>
 
@@ -158,7 +159,7 @@
       </div>
       <ul>
         <li>Designed backend services for IoT-driven automation, including real-time device communication over MQTT and Redis pub/sub.</li>
-        <li>Introduced structured caching that reduced database load on high-frequency telemetry queries.</li>
+        <li>Added a caching layer for high-frequency telemetry reads, taking repeated queries off PostgreSQL.</li>
         <li>Optimised PostgreSQL performance through indexing and query restructuring on high-read endpoints.</li>
         <li>Guaranteed data integrity during concurrent device updates with atomic database operations; containerised services with Docker.</li>
       </ul>
@@ -171,7 +172,7 @@
       </div>
       <ul>
         <li>Developed and maintained a secure investment platform processing real-money transactions.</li>
-        <li>Improved response times on high-traffic endpoints under load through ORM restructuring and targeted indexing.</li>
+        <li>Sped up high-traffic investment endpoints under load by restructuring ORM queries and adding targeted indexes.</li>
         <li>Designed transaction-safe investment workflows that prevented race conditions during concurrent activity.</li>
         <li>Implemented JWT authentication, role-based access control, payment verification and webhook validation to block fraudulent or duplicate transactions.</li>
       </ul>
@@ -243,7 +244,7 @@
     </section>
     <section>
       <h2>Mentoring</h2>
-      <p>Trained and mentored aspiring backend developers in Python, Django and API design, from fundamentals through job-ready projects.</p>
+      <p>Mentored aspiring backend developers in Python, Django and API design, through to job-ready projects.</p>
     </section>
   </div>
 

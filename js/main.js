@@ -1,9 +1,9 @@
 (function () {
   'use strict';
 
-  var EMAILJS_PUBLIC_KEY = 'z7JFEBPMo9FtNPqE9';
-  var EMAILJS_SERVICE_ID = 'service_t7uqjt6';
-  var EMAILJS_TEMPLATE_ID = 'template_39xvmhe';
+  var EMAILJS_PUBLIC_KEY = 'NSUMgUiPZcwQ3FVif';
+  var EMAILJS_SERVICE_ID = 'service_wydz822';
+  var EMAILJS_TEMPLATE_ID = 'template_bsut2zn';
 
   var root = document.documentElement;
 
@@ -78,8 +78,33 @@
     });
   }
 
+  /* ---------- Project "Read more" ---------- */
+  // Show each project's headline achievement; the rest open on demand.
+  // Without JS every bullet stays visible.
+  Array.prototype.forEach.call(document.querySelectorAll('.project-points'), function (list, i) {
+    var extra = list.children.length - 1;
+    if (extra < 1) return;
+    list.id = list.id || 'project-points-' + i;
+    list.classList.add('is-collapsed');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', list.id);
+    var label = document.createElement('span');
+    label.textContent = 'Read more';
+    btn.appendChild(label);
+    btn.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    btn.addEventListener('click', function () {
+      var open = list.classList.toggle('is-collapsed') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Show less' : 'Read more';
+    });
+    list.insertAdjacentElement('afterend', btn);
+  });
+
   /* ---------- Reveal on scroll ---------- */
-  var revealTargets = document.querySelectorAll('.section-head, .project, .timeline > li, .skill-group, .about-copy, .contact-form, .mini-projects');
+  var revealTargets = document.querySelectorAll('.section-head, .project, .timeline > li, .skill-group, .service, .steps, .about-copy, .contact-form, .mini-projects');
   if ('IntersectionObserver' in window) {
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -152,7 +177,17 @@
       btn.textContent = 'Sending…';
       setStatus('', '');
 
-      window.emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+      // Send params explicitly so the enquiry type lands in the existing
+      // template's message body without needing a template change.
+      var enquiry = form.querySelector('#enquiry');
+      var params = {
+        name: form.querySelector('#name').value.trim(),
+        email: form.querySelector('#email').value.trim(),
+        phone: form.querySelector('#phone').value.trim(),
+        message: (enquiry ? '[' + enquiry.value + ']\n\n' : '') + form.querySelector('#message').value.trim()
+      };
+
+      window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
         .then(function () {
           form.reset();
           setStatus('Thanks! Your message has been sent. I\'ll get back to you shortly.', 'ok');
